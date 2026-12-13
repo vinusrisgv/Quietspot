@@ -1,0 +1,1748 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QUIETSPOT — Smart Campus Study Space Finder for KPRIET</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="837b187e791d8ee1===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-quiet': '#15803D',
+        'on-status-quiet': '#FFFFFF',
+        'status-quiet-bg': '#DCFCE7',
+        'status-moderate': '#B45309',
+        'on-status-moderate': '#FFFFFF',
+        'status-moderate-bg': '#FEF3C7',
+        'status-noisy': '#BA1A1A',
+        'on-status-noisy': '#FFFFFF',
+        'status-noisy-bg': '#FEE2E2',
+        'light-primary': '#004CCD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F62FE',
+        'light-on-primary-container': '#F3F3FF',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#005049',
+        'light-tertiary': '#9E3100',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B24',
+        'light-surface': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#ECEDFA',
+        'light-surface-container-high': '#E7E7F4',
+        'light-surface-container-highest': '#E1E1EE',
+        'light-on-surface': '#191B24',
+        'light-surface-variant': '#DFE1F5',
+        'light-on-surface-variant': '#424656',
+        'light-outline': '#737687',
+        'light-outline-variant': '#C3C6D8',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002979',
+        'dark-primary-container': '#0F62FE',
+        'dark-on-primary-container': '#F3F3FF',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#FFB59D',
+        'dark-on-tertiary': '#5D1900',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131C',
+        'dark-on-background': '#E1E1EE',
+        'dark-surface': '#11131C',
+        'dark-surface-container-lowest': '#0B0E16',
+        'dark-surface-container-low': '#191B24',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A33',
+        'dark-surface-container-highest': '#32343E',
+        'dark-on-surface': '#E1E1EE',
+        'dark-surface-variant': '#424656',
+        'dark-on-surface-variant': '#C3C6D8',
+        'dark-outline': '#8C90A2',
+        'dark-outline-variant': '#424656',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="#top" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-md">
+          <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">spatial_audio_off</span>
+          </div>
+          <div>
+            <span class="font-headline text-title-lg text-light-on-surface block leading-none" data-design-text-token="title-lg">QUIETSPOT</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">KPRIET Study Space Finder</span>
+          </div>
+        </a>
+
+        <nav aria-label="Dashboard views" role="tablist" class="order-3 md:order-2 w-full md:w-auto flex items-center gap-gutter-xs overflow-x-auto pb-1 md:pb-0">
+          <button type="button" role="tab" aria-selected="true" data-tab-target="map" class="nav-tab-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+            <span>Campus Map</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab-target="smart-pick" class="nav-tab-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span>Smart Pick</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab-target="predictions" class="nav-tab-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span>Quiet Predictions</span>
+          </button>
+      <button type="button" role="tab" aria-selected="false" data-tab-target="hostel-reports" class="nav-tab-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">apartment</span>
+            <span>Hostel Reports</span>
+          </button>    <button type="button" role="tab" aria-selected="false" data-tab-target="spaces" class="nav-tab-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span>
+            <span>All Spaces</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-tab-target="feedback" class="nav-tab-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rate_review</span>
+            <span>Report &amp; Feedback</span>
+          </button>
+        </nav>
+
+        <div class="order-2 md:order-3 flex items-center gap-gutter-sm">
+          <span class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">dataset</span>
+            <span data-design-text-token="label-sm">Sample Data</span>
+          </span>
+          <!-- COMPONENT: button-with-icon -->
+          <button id="open-report-modal-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+            <span data-design-text-token="label-lg">Report Noise</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    
+
+    <main id="top" class="flex-1">
+
+      <!-- Compact Hero, Search & Filter Strip -->
+      <section class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+            <div>
+              <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+                Find your quietest study spot across KPRIET.
+              </h1>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Switch views above to explore the KPRIET satellite map, smart recommendations, quiet-time predictions, or all 7 spaces (sample data).
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-gutter-sm w-full lg:w-auto lg:min-w-[420px]">
+              <!-- COMPONENT: input-field-icon -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex-1 relative flex items-center">
+                <span class="sr-only">Search KPRIET study locations</span>
+                <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-[20px] text-light-on-surface-variant pointer-events-none">search</span>
+                <input id="campus-search-input" type="search" placeholder="Search Library, Main Building, Hostel..." class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm min-h-10 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+              </label>
+              <button id="smart-pick-jump-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-md bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change hover:opacity-90 whitespace-nowrap">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-lg">Best Study Spot</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Acoustic Filter Chips -->
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter by noise level">
+            <button type="button" data-filter="all" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+              <span>All 7 Locations</span>
+            </button>
+            <button type="button" data-filter="quiet" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm transition-colors duration-state-change hover:bg-status-quiet-bg">
+              <span class="w-2 h-2 rounded-full bg-status-quiet" aria-hidden="true"></span>
+              <span>Quiet</span>
+            </button>
+            <button type="button" data-filter="moderate" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm transition-colors duration-state-change hover:bg-status-moderate-bg">
+              <span class="w-2 h-2 rounded-full bg-status-moderate" aria-hidden="true"></span>
+              <span>Moderately Noisy</span>
+            </button>
+            <button type="button" data-filter="noisy" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm transition-colors duration-state-change hover:bg-status-noisy-bg">
+              <span class="w-2 h-2 rounded-full bg-status-noisy" aria-hidden="true"></span>
+              <span>Highly Noisy</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB PANEL 1: Interactive Campus Map View -->
+      <section id="tab-panel-map" role="tabpanel" class="tab-panel max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Interactive KPRIET Campus Map</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Click any color-coded building marker to open its noise &amp; seat status popup and full details.
+            </p>
+          </div>
+
+          <!-- Color Indicator Legend -->
+          <div class="flex flex-wrap items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface">
+              <span class="w-3 h-3 rounded-full bg-status-quiet" aria-hidden="true"></span>
+              <span>Quiet</span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface">
+              <span class="w-3 h-3 rounded-full bg-status-moderate" aria-hidden="true"></span>
+              <span>Moderately Noisy</span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface">
+              <span class="w-3 h-3 rounded-full bg-status-noisy" aria-hidden="true"></span>
+              <span>Highly Noisy</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Satellite Map Container (Preserves original vertical layout & building positions) -->
+          <div class="lg:col-span-7 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <!-- Map Interactive Toolbar -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-xs border-b border-light-outline-variant">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-quiet-bg text-status-quiet font-label text-label-sm">
+                  <span class="w-2 h-2 rounded-full bg-status-quiet" aria-hidden="true"></span>
+                  <span>3 Quiet</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-moderate-bg text-status-moderate font-label text-label-sm">
+                  <span class="w-2 h-2 rounded-full bg-status-moderate" aria-hidden="true"></span>
+                  <span>2 Moderate</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-status-noisy-bg text-status-noisy font-label text-label-sm">
+                  <span class="w-2 h-2 rounded-full bg-status-noisy" aria-hidden="true"></span>
+                  <span>2 Noisy</span>
+                </span>
+              </div>
+
+              <div class="flex items-center gap-gutter-xs">
+                <button id="map-zoom-out-btn" type="button" aria-label="Zoom out campus map" class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                </button>
+                <span id="map-zoom-label" class="font-mono text-label-sm text-light-on-surface-variant tabular-nums px-gutter-xs">100%</span>
+                <button id="map-zoom-in-btn" type="button" aria-label="Zoom in campus map" class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                </button>
+                <button id="map-reset-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm h-8 rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm hover:bg-light-surface-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">center_focus_strong</span>
+                  <span>Reset</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Zoomable Satellite Map Viewport -->
+            <div class="relative w-full max-w-[540px] mx-auto rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container">
+              <div id="map-zoom-stage" class="relative w-full transition-transform duration-state-change origin-center" style="transform: scale(1);">
+                <img src="images/kpriet-map.jpg" alt="KPRIET Campus Map" class="w-full h-auto block select-none" data-stitch-original-src="b2214d9a0d5da47a===../../uploads/campus-map-3e4333.jpg">
+                <!-- Clickable Markers Layer (injected/updated via JS) -->
+                <div id="map-markers-layer" class="absolute inset-0"></div>
+              </div>
+
+              <!-- Interactive Floating Popup for Selected Building -->
+              <div id="map-floating-popup" class="hidden absolute bottom-3 left-3 right-3 z-30 rounded-md bg-light-surface-container-lowest/95 border border-light-outline-variant p-gutter-sm shadow-lg">
+                <!-- Populated dynamically by JS -->
+              </div>
+            </div>
+
+            <p class="text-center font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+              Original KPRIET satellite layout preserved · Click any color-coded marker to inspect · Sample data only.
+            </p>
+          </div>
+
+          <!-- Location Detail Side Panel -->
+          <aside id="location-detail-panel" aria-live="polite" class="lg:col-span-5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md lg:sticky lg:top-24">
+            <!-- Populated dynamically by JS -->
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB PANEL 2: Smart Recommendation Panel -->
+      <section id="tab-panel-smart-pick" role="tabpanel" class="tab-panel hidden max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-lg">
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Smart Study Space Recommendation</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Select your study priority to rank KPRIET spaces by Smart Comfort Score, Wi-Fi strength, or open seats (sample data).
+            </p>
+          </div>
+          <select id="study-goal-select" aria-label="Study goal preference" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-label text-label-lg text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+            <option value="focus">Goal: Deep Focus</option>
+            <option value="wifi">Goal: Best Wi-Fi</option>
+            <option value="seats">Goal: Most Seats</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- #1 Top Pick Card -->
+          <div class="lg:col-span-7">
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-primary p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+              <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">recommend</span>
+                <span data-design-text-token="label-sm">#1 Top Match for Your Goal</span>
+              </div>
+
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div>
+                  <h3 id="rec-name" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">KPR Central Library</h3>
+                  <p id="rec-reason" class="font-body text-body-lg text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-lg">
+                    Highest Smart Comfort Score with quiet reading halls and strong campus Wi-Fi (sample estimate).
+                  </p>
+                </div>
+                <div class="shrink-0 flex flex-col items-center justify-center px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary">
+                  <span id="rec-score" class="font-mono text-headline-lg tabular-nums leading-none">94</span>
+                  <span class="font-label text-label-sm opacity-90">/100</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <div class="rounded-md bg-light-surface-container-low p-gutter-sm">
+                  <span class="font-label text-label-sm text-light-on-surface-variant block">Seats Free</span>
+                  <span id="rec-seats" class="font-mono text-mono-md text-light-on-surface tabular-nums">64 / 80</span>
+                </div>
+                <div class="rounded-md bg-light-surface-container-low p-gutter-sm">
+                  <span class="font-label text-label-sm text-light-on-surface-variant block">Wi-Fi</span>
+                  <span id="rec-wifi" class="font-mono text-mono-md text-light-secondary tabular-nums">95%</span>
+                </div>
+                <div class="rounded-md bg-light-surface-container-low p-gutter-sm">
+                  <span class="font-label text-label-sm text-light-on-surface-variant block">Crowd</span>
+                  <span id="rec-crowd" class="font-mono text-mono-md text-light-on-surface tabular-nums">Low (20%)</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-gutter-sm">
+                <button id="rec-inspect-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">my_location</span>
+                  <span data-design-text-token="label-lg">View on Campus Map</span>
+                </button>
+                <button id="rec-popup-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+                  <span>Open Detail Popup</span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Runner-Up Recommendations -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <h3 class="font-headline text-title-lg text-light-on-surface">Next Best Alternatives</h3>
+            <div id="rec-alternatives-list" class="flex flex-col gap-gutter-sm">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB PANEL 3: Quiet-Time Predictions & Crowd Density Forecast -->
+      <section id="tab-panel-predictions" role="tabpanel" class="tab-panel hidden max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-lg">
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Quiet-Time Predictions &amp; Crowd Density Forecast</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Sample daily acoustic windows and projected crowd levels across KPRIET academic &amp; common zones (excluding hostels).
+            </p>
+          </div>
+          <span class="font-label text-label-sm text-light-on-surface-variant">5 Campus Zones · Sample Forecast Data</span>
+        </div>
+
+        <div id="predictions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- TAB PANEL 4: All Spaces Directory -->
+      <section id="tab-panel-spaces" role="tabpanel" class="tab-panel hidden max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-lg">
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">All KPRIET Locations</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Click any location card to open its full noise &amp; seat status popup or jump to the map.
+            </p>
+          </div>
+          <span id="directory-count" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Showing 7 of 7</span>
+        </div>
+
+        <div id="directory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+
+<!-- TAB PANEL: HOSTEL REPORTS -->
+<section id="tab-panel-hostel-reports" role="tabpanel" class="tab-panel hidden">
+    <div class="mb-gutter-lg">
+        <h2 class="font-headline text-headline-lg text-light-on-surface">
+            Hostel Reports
+        </h2>
+        <p class="text-light-on-surface-variant">
+            View and report issues related to your hostel.
+        </p>
+    </div>
+
+    <div class="rounded-lg bg-light-surface-container-lowest p-gutter-lg">
+        <h3 class="font-headline text-title-lg mb-gutter-sm">
+            Student Verification
+        </h3>
+
+        <label for="student-category">Select your category</label>
+        <select id="student-category" class="w-full border rounded-md p-3 mb-4">
+            <option value="">Choose your category</option>
+            <option value="day-scholar">Day Scholar</option>
+            <option value="boys-hostel">Boys Hostel Resident</option>
+            <option value="girls-hostel">Girls Hostel Resident</option>
+        </select>
+
+        <div id="hostel-access-message" class="text-sm mb-4">
+            Select your category to continue.
+        </div>
+
+        <div id="hostel-report-content" class="hidden">
+            <h3 class="font-headline text-title-lg mb-3">
+                Submit a Hostel Report
+            </h3>
+
+            <label for="hostel-report-type">Report Category</label>
+            <select id="hostel-report-type" class="w-full border rounded-md p-3 mb-3">
+                <option>Water Supply</option>
+                <option>Wi-Fi Problem</option>
+                <option>Maintenance</option>
+                <option>Cleanliness</option>
+                <option>Noise Complaint</option>
+                <option>Common Area Crowd</option>
+            </select>
+
+            <label for="hostel-report-description">Description</label>
+            <textarea id="hostel-report-description"
+                class="w-full border rounded-md p-3 mb-3"
+                placeholder="Describe your problem..."
+                rows="4"></textarea>
+
+            <button id="submit-hostel-report"
+                type="button"
+                class="bg-light-primary text-light-on-primary rounded-md px-5 py-3">
+                Submit Report
+            </button>
+            <p id="report-success-message"
+   class="hidden text-green-600 font-semibold mt-4">
+    ✓ Report submitted successfully!
+</p>
+<div class="mt-6">
+    <h3 class="font-headline text-title-lg mb-3">
+        Recent Hostel Reports
+    </h3>
+
+    <div id="hostel-reports-list" class="space-y-3">
+        <p class="text-light-on-surface-variant">
+            No reports submitted yet.
+        </p>
+    </div>
+</div>
+        </div>
+    </div>
+</section>
+      <!-- TAB PANEL 5: Noise Complaint Reporting & Student Feedback Form -->
+      <section id="tab-panel-feedback" role="tabpanel" class="tab-panel hidden max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg">
+        <div class="mb-gutter-lg">
+          <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Noise Complaint Reporting &amp; Student Feedback</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Report active disturbances or share feedback on Wi-Fi, seating comfort, and quietness across KPRIET (sample submission log).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Noise Complaint Form -->
+          <div class="lg:col-span-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-9 h-9 rounded-md bg-status-noisy-bg text-status-noisy flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+              </span>
+              <div>
+                <h3 class="font-headline text-title-lg text-light-on-surface">Report a Noise Complaint</h3>
+                <p class="font-body text-label-sm text-light-on-surface-variant">Alert other students about noisy zones</p>
+              </div>
+            </div>
+
+            <form id="inline-noise-form" class="flex flex-col gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface">Campus Location</span>
+                <select id="inline-report-location" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+                  <option value="library">KPR Central Library</option>
+                  <option value="main-building">KPRIET Main Building</option>
+                  <option value="mess">KPR Mess</option>
+                  <option value="boys-hostel">KPR Boys Hostel</option>
+                  <option value="girls-hostel">KPR Girls Hostel</option>
+                  <option value="ground">KPRIET Ground</option>
+                  <option value="parking">Students Parking</option>
+                </select>
+              </label>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface">Noise Source</span>
+                  <select id="inline-report-source" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+                    <option value="Group Conversation">Group Conversation</option>
+                    <option value="Maintenance / Work">Maintenance / Work</option>
+                    <option value="Event / Crowd">Event / Crowd</option>
+                    <option value="Traffic / Vehicles">Traffic / Vehicles</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface">Severity</span>
+                  <select id="inline-report-severity" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+                    <option value="Moderate">Moderately Noisy</option>
+                    <option value="High">Highly Noisy</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface">Floor or Specific Area</span>
+                <input id="inline-report-area" type="text" required placeholder="e.g., 2nd Floor North Reading Wing" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+              </label>
+
+              <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                <span>Submit Noise Complaint</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Student Feedback Form -->
+          <div class="lg:col-span-6 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-9 h-9 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">rate_review</span>
+              </span>
+              <div>
+                <h3 class="font-headline text-title-lg text-light-on-surface">Student Study Space Feedback</h3>
+                <p class="font-body text-label-sm text-light-on-surface-variant">Rate comfort, Wi-Fi reliability, and seating</p>
+              </div>
+            </div>
+
+            <form id="student-feedback-form" class="flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface">Study Space</span>
+                  <select id="feedback-location" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+                    <option value="KPR Central Library">KPR Central Library</option>
+                    <option value="KPRIET Main Building">KPRIET Main Building</option>
+                    <option value="KPR Boys Hostel">KPR Boys Hostel</option>
+                    <option value="KPR Girls Hostel">KPR Girls Hostel</option>
+                    <option value="Students Parking">Students Parking</option>
+                    <option value="KPRIET Ground">KPRIET Ground</option>
+                    <option value="KPR Mess">KPR Mess</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface">Comfort Rating</span>
+                  <select id="feedback-rating" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+                    <option value="5 / 5">5 / 5 — Very Quiet &amp; Comfortable</option>
+                    <option value="4 / 5">4 / 5 — Good for Study</option>
+                    <option value="3 / 5">3 / 5 — Average</option>
+                    <option value="2 / 5">2 / 5 — Distracting</option>
+                    <option value="1 / 5">1 / 5 — Too Noisy</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface">Your Feedback</span>
+                <textarea id="feedback-comment" rows="3" required placeholder="Share notes on seating, power outlets, or Wi-Fi stability..." class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20"></textarea>
+              </label>
+
+              <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">thumb_up</span>
+                <span>Submit Student Feedback</span>
+              </button>
+            </form>
+
+            <div class="pt-gutter-sm border-t border-light-outline-variant">
+              <span class="font-label text-label-sm text-light-on-surface-variant block mb-gutter-xs">Recent Sample Student Feedback</span>
+              <div id="feedback-log" class="flex flex-col gap-gutter-xs">
+                <div class="rounded-md bg-light-surface-container-low p-gutter-sm text-body-md">
+                  <span class="font-label text-label-sm text-light-primary">KPR Central Library · 5 / 5</span>
+                  <p class="font-body text-label-sm text-light-on-surface-variant">Quiet reading wing has great Wi-Fi and plenty of power sockets.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-headline text-title-lg text-light-on-surface">QUIETSPOT</span>
+          <span class="font-body text-body-md text-light-on-surface-variant">· Smart Campus Study Space Finder for KPRIET</span>
+        </div>
+        <p class="font-body text-label-sm text-light-on-surface-variant text-center sm:text-right">
+          Sample dataset displayed for demonstration. Noise, crowd, Wi-Fi, and seat counts are illustrative estimates until live sensors are connected.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Noise Complaint Reporting Modal -->
+  <div id="noise-report-modal" class="hidden fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="noise-modal-title">
+    <div class="w-full max-w-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div>
+          <h2 id="noise-modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Report Noise Issue</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Flag a noisy area so fellow KPRIET students can plan around it.</p>
+        </div>
+        <!-- COMPONENT: button-icon -->
+        <button id="close-report-modal-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close noise report dialog" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="noise-report-form" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Campus Location</span>
+          <select id="report-location-select" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+            <option value="library">KPR Central Library</option>
+            <option value="main-building">KPRIET Main Building</option>
+            <option value="mess">KPR Mess</option>
+            <option value="boys-hostel">KPR Boys Hostel</option>
+            <option value="girls-hostel">KPR Girls Hostel</option>
+            <option value="ground">KPRIET Ground</option>
+            <option value="parking">Students Parking</option>
+          </select>
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Noise Source</span>
+            <select id="report-source-select" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+              <option value="Group Conversation">Group Conversation</option>
+              <option value="Maintenance / Work">Maintenance / Work</option>
+              <option value="Event / Crowd">Event / Crowd</option>
+              <option value="Traffic / Vehicles">Traffic / Vehicles</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Severity</span>
+            <select id="report-severity-select" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+              <option value="Moderate">Moderately Noisy</option>
+              <option value="High">Highly Noisy</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Floor or Specific Spot</span>
+          <input id="report-area-input" type="text" placeholder="e.g., 2nd Floor North Reading Wing" required class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20">
+        </label>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <button id="cancel-report-btn" type="button" class="px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+            Cancel
+          </button>
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Submit Noise Report</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Location Detail Popup Modal -->
+  <div id="location-detail-modal" class="hidden fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div id="location-detail-modal-card" class="w-full max-w-xl rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
+      <!-- Populated dynamically by JS -->
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast-banner" class="hidden fixed bottom-6 right-6 z-50 max-w-sm rounded-md bg-light-on-surface text-light-surface px-gutter-md py-gutter-sm shadow-lg flex items-center gap-gutter-sm" role="status" aria-live="polite">
+    <span class="material-symbols-outlined text-[20px] text-light-secondary-container" aria-hidden="true">check_circle</span>
+    <span id="toast-message" class="font-body text-body-md">Noise report logged to sample feed.</span>
+  </div>
+
+  <script>
+    (function () {
+      const LOCATIONS = [
+        {
+          id: 'library',
+          name: 'KPR Central Library',
+          shortName: 'Library',
+          zone: 'Academic Quiet Zone',
+          status: 'quiet',
+          statusLabel: 'Quiet',
+          comfortScore: 94,
+          availableSeats: 64,
+          occupiedSeats: 16,
+          totalSeats: 80,
+          crowdDensity: 'Low (20%)',
+          wifiStrength: 95,
+          wifiLabel: 'Excellent · 95%',
+          wifiBars: 4,
+          noiseEstimate: '~34 dB (Sample)',
+          bestWindow: '08:00 AM – 11:30 AM',
+          x: 61,
+          y: 64,
+          description: 'Dedicated silent reading halls, ergonomic desks, power outlets at every table, and reliable campus Wi-Fi.',
+          predictions: [
+            { time: '08:00 – 11:30', level: 'Quiet', status: 'quiet' },
+            { time: '12:00 – 14:00', level: 'Quiet', status: 'quiet' },
+            { time: '16:30 – 19:30', level: 'Moderate', status: 'moderate' }
+          ],
+          recentReports: 0
+        },
+        {
+          id: 'girls-hostel',
+          name: 'KPR Girls Hostel',
+          shortName: 'Girls Hostel',
+          zone: 'Residential Study Hall',
+          status: 'quiet',
+          statusLabel: 'Quiet',
+          comfortScore: 86,
+          availableSeats: 28,
+          occupiedSeats: 12,
+          totalSeats: 40,
+          crowdDensity: 'Low (30%)',
+          wifiStrength: 88,
+          wifiLabel: 'Strong · 88%',
+          wifiBars: 4,
+          noiseEstimate: '~38 dB (Sample)',
+          bestWindow: '09:00 AM – 04:00 PM',
+          x: 70,
+          y: 82,
+          description: 'Calm daytime study lounge with good natural light, steady Wi-Fi coverage, and low corridor traffic.',
+          predictions: [
+            { time: '09:00 – 12:30', level: 'Quiet', status: 'quiet' },
+            { time: '14:00 – 16:30', level: 'Quiet', status: 'quiet' },
+            { time: '19:30 – 22:00', level: 'Moderate', status: 'moderate' }
+          ],
+          recentReports: 0
+        },
+        {
+          id: 'boys-hostel',
+          name: 'KPR Boys Hostel',
+          shortName: 'Boys Hostel',
+          zone: 'Residential Study Lounge',
+          status: 'quiet',
+          statusLabel: 'Quiet',
+          comfortScore: 82,
+          availableSeats: 31,
+          occupiedSeats: 19,
+          totalSeats: 50,
+          crowdDensity: 'Low (38%)',
+          wifiStrength: 84,
+          wifiLabel: 'Strong · 84%',
+          wifiBars: 3,
+          noiseEstimate: '~41 dB (Sample)',
+          bestWindow: '09:30 AM – 03:30 PM',
+          x: 58,
+          y: 23,
+          description: 'Quiet common study rooms during class hours with reliable Wi-Fi and comfortable seating.',
+          predictions: [
+            { time: '09:30 – 12:30', level: 'Quiet', status: 'quiet' },
+            { time: '14:00 – 16:00', level: 'Quiet', status: 'quiet' },
+            { time: '18:30 – 21:30', level: 'Moderate', status: 'moderate' }
+          ],
+          recentReports: 1
+        },
+        {
+          id: 'main-building',
+          name: 'KPRIET Main Building',
+          shortName: 'Main Building',
+          zone: 'Academic & Labs Hub',
+          status: 'moderate',
+          statusLabel: 'Moderately Noisy',
+          comfortScore: 68,
+          availableSeats: 22,
+          occupiedSeats: 38,
+          totalSeats: 60,
+          crowdDensity: 'Moderate (63%)',
+          wifiStrength: 91,
+          wifiLabel: 'Excellent · 91%',
+          wifiBars: 4,
+          noiseEstimate: '~54 dB (Sample)',
+          bestWindow: '04:30 PM – 07:00 PM',
+          x: 60,
+          y: 55,
+          description: 'High-speed Wi-Fi and collaborative alcoves; corridor foot traffic increases between lecture periods.',
+          predictions: [
+            { time: '08:30 – 10:30', level: 'Moderate', status: 'moderate' },
+            { time: '12:30 – 14:00', level: 'Highly Noisy', status: 'noisy' },
+            { time: '16:30 – 19:00', level: 'Quiet', status: 'quiet' }
+          ],
+          recentReports: 2
+        },
+        {
+          id: 'parking',
+          name: 'Students Parking',
+          shortName: 'Parking',
+          zone: 'Outdoor Transit Perimeter',
+          status: 'moderate',
+          statusLabel: 'Moderately Noisy',
+          comfortScore: 54,
+          availableSeats: 14,
+          occupiedSeats: 11,
+          totalSeats: 25,
+          crowdDensity: 'Moderate (44%)',
+          wifiStrength: 58,
+          wifiLabel: 'Fair · 58%',
+          wifiBars: 2,
+          noiseEstimate: '~59 dB (Sample)',
+          bestWindow: '10:30 AM – 03:00 PM',
+          x: 20,
+          y: 44,
+          description: 'Shaded outdoor benches nearby; occasional vehicle movement during morning arrival and evening departure.',
+          predictions: [
+            { time: '08:00 – 09:30', level: 'Highly Noisy', status: 'noisy' },
+            { time: '10:30 – 15:00', level: 'Moderate', status: 'moderate' },
+            { time: '16:30 – 18:00', level: 'Highly Noisy', status: 'noisy' }
+          ],
+          recentReports: 1
+        },
+        {
+          id: 'ground',
+          name: 'KPRIET Ground',
+          shortName: 'Ground',
+          zone: 'Open Sports & Recreation',
+          status: 'noisy',
+          statusLabel: 'Highly Noisy',
+          comfortScore: 41,
+          availableSeats: 18,
+          occupiedSeats: 42,
+          totalSeats: 60,
+          crowdDensity: 'High (70%)',
+          wifiStrength: 36,
+          wifiLabel: 'Weak · 36%',
+          wifiBars: 1,
+          noiseEstimate: '~72 dB (Sample)',
+          bestWindow: '11:00 AM – 02:30 PM',
+          x: 46,
+          y: 30,
+          description: 'Open athletic grounds suited for breaks or outdoor group meetups rather than focused solo study.',
+          predictions: [
+            { time: '06:30 – 08:30', level: 'Moderate', status: 'moderate' },
+            { time: '11:00 – 14:30', level: 'Moderate', status: 'moderate' },
+            { time: '16:00 – 19:00', level: 'Highly Noisy', status: 'noisy' }
+          ],
+          recentReports: 0
+        },
+        {
+          id: 'mess',
+          name: 'KPR Mess',
+          shortName: 'KPR Mess',
+          zone: 'Dining & Social Hall',
+          status: 'noisy',
+          statusLabel: 'Highly Noisy',
+          comfortScore: 38,
+          availableSeats: 16,
+          occupiedSeats: 104,
+          totalSeats: 120,
+          crowdDensity: 'High (87%)',
+          wifiStrength: 68,
+          wifiLabel: 'Good · 68%',
+          wifiBars: 3,
+          noiseEstimate: '~76 dB (Sample)',
+          bestWindow: '03:00 PM – 04:45 PM',
+          x: 80,
+          y: 16,
+          description: 'Busy dining hall with high ambient chatter during meal hours; best avoided for quiet exam prep.',
+          predictions: [
+            { time: '07:30 – 09:30', level: 'Highly Noisy', status: 'noisy' },
+            { time: '12:15 – 14:15', level: 'Highly Noisy', status: 'noisy' },
+            { time: '15:00 – 16:45', level: 'Moderate', status: 'moderate' }
+          ],
+          recentReports: 3
+        }
+      ];
+
+      let selectedId = 'library';
+      let activeFilter = 'all';
+      let searchQuery = '';
+
+      const statusClasses = {
+        quiet: {
+          markerBg: 'bg-status-quiet',
+          markerText: 'text-on-status-quiet',
+          badgeBg: 'bg-status-quiet-bg',
+          badgeText: 'text-status-quiet',
+          dot: 'bg-status-quiet'
+        },
+        moderate: {
+          markerBg: 'bg-yellow-400',
+          markerText: 'text-yellow-950',
+          badgeBg: 'bg-yellow-100',
+          badgeText: 'text-yellow-800',
+          dot: 'bg-yellow-400'
+        },
+        noisy: {
+          markerBg: 'bg-status-noisy',
+          markerText: 'text-on-status-noisy',
+          badgeBg: 'bg-status-noisy-bg',
+          badgeText: 'text-status-noisy',
+          dot: 'bg-status-noisy'
+        }
+      };
+
+      function getFilteredLocations() {
+        return LOCATIONS.filter((loc) => {
+          const matchesFilter = activeFilter === 'all' || loc.status === activeFilter;
+          const q = searchQuery.trim().toLowerCase();
+          const matchesSearch =
+            !q ||
+            loc.name.toLowerCase().includes(q) ||
+            loc.zone.toLowerCase().includes(q) ||
+            loc.statusLabel.toLowerCase().includes(q);
+          return matchesFilter && matchesSearch;
+        });
+      }
+
+      const markerIcons = {
+        library: 'local_library',
+        'girls-hostel': 'hotel',
+        'boys-hostel': 'hotel',
+        'main-building': 'apartment',
+        parking: 'local_parking',
+        ground: 'sports_soccer',
+        mess: 'restaurant'
+      };
+
+      let mapZoom = 1;
+      let showFloatingPopup = false;
+
+      function applyMapZoom() {
+        const stage = document.getElementById('map-zoom-stage');
+        const label = document.getElementById('map-zoom-label');
+        if (stage) stage.style.transform = `scale(${mapZoom})`;
+        if (label) label.textContent = `${Math.round(mapZoom * 100)}%`;
+      }
+
+      function renderFloatingPopup() {
+        const popup = document.getElementById('map-floating-popup');
+        if (!popup) return;
+        if (!showFloatingPopup) {
+          popup.classList.add('hidden');
+          return;
+        }
+        const loc = LOCATIONS.find((l) => l.id === selectedId) || LOCATIONS[0];
+        const sc = statusClasses[loc.status];
+        popup.classList.remove('hidden');
+        popup.innerHTML = `
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="w-8 h-8 rounded-full ${sc.markerBg} ${sc.markerText} flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">${markerIcons[loc.id] || 'location_on'}</span>
+              </span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="font-headline text-label-lg text-light-on-surface truncate">${loc.name}</span>
+                  <span class="px-gutter-xs py-0.5 rounded-full ${sc.badgeBg} ${sc.badgeText} font-label text-label-sm">${loc.statusLabel}</span>
+                </div>
+                <p class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
+                  Score ${loc.comfortScore}/100 · ${loc.availableSeats} seats free · Wi-Fi ${loc.wifiStrength}%
+                </p>
+              </div>
+            </div>
+            <button id="close-map-popup-btn" type="button" aria-label="Close map popup" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+        `;
+        document.getElementById('close-map-popup-btn').addEventListener('click', () => {
+          showFloatingPopup = false;
+          renderFloatingPopup();
+        });
+      }
+
+      function renderMarkers(){
+    const layer = document.getElementById('map-markers-layer');
+
+    // Get only the locations matching the selected filter
+    const filteredLocations = getFilteredLocations();
+
+    // Display only matching locations on the campus map
+    layer.innerHTML = filteredLocations.map((loc) => {
+
+        const sc = statusClasses[loc.status];
+        const isSelected = loc.id === selectedId;
+
+        const ringClass = isSelected
+            ? 'ring-4 ring-light-surface-container-lowest scale-110 z-20'
+            : 'z-10 hover:scale-105';
+
+        const iconName = markerIcons[loc.id] || 'location_on';
+
+        return `
+            <button
+                type="button"
+                data-location-id="${loc.id}"
+                aria-label="${loc.name}: ${loc.statusLabel}"
+                style="left: ${loc.x}%; top: ${loc.y}%; transform: translate(-50%, -50%);"
+                class="map-marker absolute flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full ${sc.markerBg} ${sc.markerText} shadow-md border border-light-surface-container-lowest transition-transform duration-state-change ${ringClass}"
+            >
+                <span class="material-symbols-outlined text-[14px]">
+                    ${iconName}
+                </span>
+
+                <span class="font-mono text-label-sm">
+                    ${loc.comfortScore}
+                </span>
+
+                <span class="font-label text-label-sm whitespace-nowrap">
+                    ${loc.shortName}
+                </span>
+            </button>
+        `;
+
+    }).join('');
+
+    // Add click functionality to the visible markers
+    layer.querySelectorAll('.map-marker').forEach((btn) => {
+
+        btn.addEventListener('click', () => {
+
+            showFloatingPopup = true;
+
+            selectLocation(
+                btn.getAttribute('data-location-id'),
+                false
+            );
+
+        });
+
+    });
+}
+
+      function renderDetailPanel() {
+        const panel = document.getElementById('location-detail-panel');
+        const loc = LOCATIONS.find((l) => l.id === selectedId) || LOCATIONS[0];
+        const sc = statusClasses[loc.status];
+        const seatPercent = Math.round((loc.availableSeats / loc.totalSeats) * 100);
+
+        panel.innerHTML = `
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full ${sc.badgeBg} ${sc.badgeText} font-label text-label-sm mb-gutter-xs" role="status">
+                <span class="w-2 h-2 rounded-full ${sc.dot}" aria-hidden="true"></span>
+                <span>${loc.statusLabel} · ${loc.noiseEstimate}</span>
+              </span>
+              <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">${loc.name}</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">${loc.zone}</p>
+            </div>
+            <div class="shrink-0 flex flex-col items-center justify-center px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary">
+              <span class="font-mono text-headline-md tabular-nums leading-none">${loc.comfortScore}</span>
+              <span class="font-label text-label-sm opacity-90">/100</span>
+            </div>
+          </div>
+
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">${loc.description}</p>
+
+          <!-- Key Metrics Grid -->
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm">
+              <div class="flex items-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm mb-gutter-xs">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chair_alt</span>
+                <span>Seat Availability</span>
+              </div>
+              <p class="font-mono text-mono-md text-light-on-surface tabular-nums">${loc.availableSeats} free / ${loc.occupiedSeats} occupied</p>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-highest mt-gutter-xs overflow-hidden">
+                <div class="h-full rounded-full bg-light-secondary" style="width: ${seatPercent}%"></div>
+              </div>
+            </div>
+
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm">
+              <div class="flex items-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm mb-gutter-xs">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">groups</span>
+                <span>Crowd Density</span>
+              </div>
+              <p class="font-mono text-mono-md text-light-on-surface tabular-nums">${loc.crowdDensity}</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant mt-gutter-xs">Sample capacity: ${loc.totalSeats} seats</p>
+            </div>
+
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm">
+              <div class="flex items-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm mb-gutter-xs">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">wifi</span>
+                <span>Wi-Fi Strength</span>
+              </div>
+              <p class="font-mono text-mono-md text-light-on-surface tabular-nums">${loc.wifiLabel}</p>
+            </div>
+
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm">
+              <div class="flex items-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm mb-gutter-xs">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                <span>Best Quiet Window</span>
+              </div>
+              <p class="font-mono text-mono-md text-light-on-surface tabular-nums">${loc.bestWindow}</p>
+            </div>
+          </div>
+
+          <!-- Quiet-Time Predictions for Selected Location -->
+          <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-light-on-surface">Quiet-Time Forecast (Sample)</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">${loc.recentReports} recent reports</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              ${loc.predictions.map((p) => {
+                const psc = statusClasses[p.status];
+                return `
+                  <div class="flex items-center justify-between text-body-md">
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums">${p.time}</span>
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full ${psc.badgeBg} ${psc.badgeText} font-label text-label-sm">
+                      <span class="w-1.5 h-1.5 rounded-full ${psc.dot}" aria-hidden="true"></span>
+                      <span>${p.level}</span>
+                    </span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+            <button
+              id="detail-popup-btn"
+              type="button"
+              class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+              <span>Detail Popup</span>
+            </button>
+            <button
+              id="detail-report-btn"
+              type="button"
+              class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+              <span>Report Noise</span>
+            </button>
+          </div>
+        `;
+
+        document.getElementById('detail-popup-btn').addEventListener('click', () => {
+          openLocationPopup(loc.id);
+        });
+        document.getElementById('detail-report-btn').addEventListener('click', () => {
+          openReportModal(loc.id);
+        });
+      }
+
+      function openLocationPopup(id) {
+        const loc = LOCATIONS.find((l) => l.id === id) || LOCATIONS[0];
+        const sc = statusClasses[loc.status];
+        const seatPercent = Math.round((loc.availableSeats / loc.totalSeats) * 100);
+        const modal = document.getElementById('location-detail-modal');
+        const card = document.getElementById('location-detail-modal-card');
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full ${sc.badgeBg} ${sc.badgeText} font-label text-label-sm mb-gutter-xs" role="status">
+                <span class="w-2 h-2 rounded-full ${sc.dot}" aria-hidden="true"></span>
+                <span>${loc.statusLabel} · ${loc.noiseEstimate}</span>
+              </span>
+              <h2 id="detail-modal-title" class="font-headline text-headline-md text-light-on-surface">${loc.name}</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">${loc.zone}</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <div class="flex flex-col items-center justify-center px-gutter-md py-gutter-xs rounded-md bg-light-primary text-light-on-primary">
+                <span class="font-mono text-title-lg tabular-nums leading-none">${loc.comfortScore}</span>
+                <span class="font-label text-label-sm opacity-90">/100</span>
+              </div>
+              <button id="close-detail-modal-btn" type="button" aria-label="Close location detail popup" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="font-body text-body-md text-light-on-surface-variant">${loc.description}</p>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Seat Status (Sample)</span>
+              <p class="font-mono text-mono-md text-light-on-surface tabular-nums">${loc.availableSeats} free / ${loc.occupiedSeats} occupied</p>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-highest mt-gutter-xs overflow-hidden">
+                <div class="h-full rounded-full bg-light-secondary" style="width: ${seatPercent}%"></div>
+              </div>
+            </div>
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Crowd &amp; Wi-Fi</span>
+              <p class="font-mono text-mono-md text-light-on-surface tabular-nums">${loc.crowdDensity}</p>
+              <p class="font-mono text-label-sm text-light-secondary tabular-nums mt-gutter-xs">Wi-Fi: ${loc.wifiLabel}</p>
+            </div>
+          </div>
+
+          <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface">Quiet-Time Predictions (Sample)</span>
+            ${loc.predictions.map((p) => {
+              const psc = statusClasses[p.status];
+              return `
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums">${p.time}</span>
+                  <span class="font-label text-label-sm ${psc.badgeText}">${p.level}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+            <button id="modal-view-map-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+              <span>View on Campus Map</span>
+            </button>
+            <button id="modal-report-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+              <span>Report Noise</span>
+            </button>
+          </div>
+        `;
+
+        modal.classList.remove('hidden');
+        document.getElementById('close-detail-modal-btn').addEventListener('click', closeLocationPopup);
+        document.getElementById('modal-view-map-btn').addEventListener('click', () => {
+          closeLocationPopup();
+          switchTab('map');
+          showFloatingPopup = true;
+          selectLocation(loc.id, false);
+        });
+        document.getElementById('modal-report-btn').addEventListener('click', () => {
+          closeLocationPopup();
+          openReportModal(loc.id);
+        });
+      }
+
+      function closeLocationPopup() {
+        document.getElementById('location-detail-modal').classList.add('hidden');
+      }
+
+// Hostel category-based access
+const studentCategory = document.getElementById('student-category');
+const accessMessage = document.getElementById('hostel-access-message');
+const reportContent = document.getElementById('hostel-report-content');
+
+if (studentCategory) {
+    studentCategory.addEventListener('change', function () {
+        const category = studentCategory.value;
+
+        reportContent.classList.add('hidden');
+
+        if (category === 'day-scholar') {
+            accessMessage.textContent =
+                'Access Restricted: Hostel reports are available only to hostel residents.';
+        }
+        else if (category === 'boys-hostel') {
+            accessMessage.textContent =
+                'Welcome! You can access Boys Hostel reports.';
+            reportContent.classList.remove('hidden');
+        }
+        else if (category === 'girls-hostel') {
+            accessMessage.textContent =
+                'Welcome! You can access Girls Hostel reports.';
+            reportContent.classList.remove('hidden');
+        }
+        else {
+            accessMessage.textContent =
+                'Please select your student category.';
+        }
+    });
+}
+// Hostel Report Submission
+const submitHostelButton = document.getElementById('submit-hostel-report');
+
+if (submitHostelButton) {
+    submitHostelButton.addEventListener('click', function () {
+
+        const category = studentCategory.value;
+        const reportType = document.getElementById('hostel-report-type').value;
+        const description = document.getElementById('hostel-report-description').value.trim();
+
+        if (category === 'day-scholar') {
+            alert('Access denied! Hostel residents only.');
+            return;
+        }
+
+        if (!category) {
+            alert('Please select your student category.');
+            return;
+        }
+
+        if (!description) {
+            alert('Please enter your report description.');
+            return;
+        }
+
+        const hostelName = category === 'boys-hostel'
+            ? "Boys' Hostel"
+            : "Girls' Hostel";
+
+       const successMessage = document.getElementById('report-success-message');
+
+successMessage.textContent =
+    '✓ Report submitted successfully for ' + hostelName + '!';
+
+successMessage.classList.remove('hidden');
+        document.getElementById('hostel-report-description').value = '';
+    });
+}
+      function switchTab(tabId) {
+        const panelMap = {
+          map: 'tab-panel-map',
+          'smart-pick': 'tab-panel-smart-pick',
+          predictions: 'tab-panel-predictions',
+          'hostel-reports':
+          'tab-panel-hostel-reports',
+          spaces: 'tab-panel-spaces',
+          feedback: 'tab-panel-feedback'
+        };
+        Object.entries(panelMap).forEach(([key, panelId]) => {
+          const el = document.getElementById(panelId);
+          if (el) el.classList.toggle('hidden', key !== tabId);
+        });
+        document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+          const isActive = btn.getAttribute('data-tab-target') === tabId;
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          btn.classList.toggle('bg-light-primary', isActive);
+          btn.classList.toggle('text-light-on-primary', isActive);
+          btn.classList.toggle('bg-light-surface-container-low', !isActive);
+          btn.classList.toggle('text-light-on-surface-variant', !isActive);
+        });
+      }
+
+      const crowdForecasts = {
+        library: [
+          { period: 'Morning (08–12)', pct: 20 },
+          { period: 'Midday (12–16)', pct: 35 },
+          { period: 'Evening (16–20)', pct: 55 }
+        ],
+        'main-building': [
+          { period: 'Morning (08–12)', pct: 68 },
+          { period: 'Midday (12–16)', pct: 75 },
+          { period: 'Evening (16–20)', pct: 25 }
+        ],
+        parking: [
+          { period: 'Morning (08–12)', pct: 60 },
+          { period: 'Midday (12–16)', pct: 30 },
+          { period: 'Evening (16–20)', pct: 65 }
+        ],
+        ground: [
+          { period: 'Morning (08–12)', pct: 40 },
+          { period: 'Midday (12–16)', pct: 30 },
+          { period: 'Evening (16–20)', pct: 85 }
+        ],
+        mess: [
+          { period: 'Morning (08–12)', pct: 80 },
+          { period: 'Midday (12–16)', pct: 92 },
+          { period: 'Evening (16–20)', pct: 45 }
+        ]
+      };
+
+      function renderPredictions() {
+        const grid = document.getElementById('predictions-grid');
+        const nonHostelLocations = LOCATIONS.filter((loc) => loc.id !== 'boys-hostel' && loc.id !== 'girls-hostel');
+        grid.innerHTML = nonHostelLocations.map((loc) => {
+          const sc = statusClasses[loc.status];
+          const crowdList = crowdForecasts[loc.id] || [];
+          return `
+            <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md h-full">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface">${loc.name}</h3>
+                  <span class="font-body text-label-sm text-light-on-surface-variant">Best window: ${loc.bestWindow}</span>
+                </div>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full ${sc.badgeBg} ${sc.badgeText} font-label text-label-sm">
+                  <span class="w-2 h-2 rounded-full ${sc.dot}" aria-hidden="true"></span>
+                  <span>${loc.statusLabel}</span>
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Quiet-Time Windows (Sample)</span>
+                ${loc.predictions.map((p) => {
+                  const psc = statusClasses[p.status];
+                  return `
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-mono-md text-light-on-surface tabular-nums">${p.time}</span>
+                      <span class="font-label text-label-sm ${psc.badgeText}">${p.level}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Crowd Density Forecast (Sample)</span>
+                ${crowdList.map((c) => `
+                  <div class="flex flex-col gap-1">
+                    <div class="flex items-center justify-between font-mono text-label-sm tabular-nums">
+                      <span class="text-light-on-surface-variant">${c.period}</span>
+                      <span class="text-light-on-surface">${c.pct}%</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-light-surface-container-highest overflow-hidden">
+                      <div class="h-full rounded-full bg-light-primary" style="width: ${c.pct}%"></div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderDirectory() {
+        const grid = document.getElementById('directory-grid');
+        const countEl = document.getElementById('directory-count');
+        const filtered = getFilteredLocations();
+        countEl.textContent = `Showing ${filtered.length} of ${LOCATIONS.length}`;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl text-center">
+              <p class="font-headline text-title-lg text-light-on-surface">No matching KPRIET locations</p>
+              <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">Try clearing your search or selecting "All 7 Locations".</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = filtered.map((loc) => {
+          const sc = statusClasses[loc.status];
+          const isSelected = loc.id === selectedId;
+          const borderClass = isSelected ? 'border-light-primary ring-2 ring-light-primary/20' : 'border-light-outline-variant hover:border-light-primary';
+          return `
+            <div
+              role="button"
+              tabindex="0"
+              data-directory-id="${loc.id}"
+              data-component-id="card-interactive-2"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="directory-card h-full rounded-lg bg-light-surface-container-lowest border ${borderClass} p-gutter-md flex flex-col justify-between gap-gutter-md cursor-pointer transition-colors duration-state-change"
+            >
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 class="font-headline text-title-lg text-light-on-surface">${loc.name}</h3>
+                    <p class="font-body text-label-sm text-light-on-surface-variant">${loc.zone}</p>
+                  </div>
+                  <span class="px-gutter-sm py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-mono text-mono-md tabular-nums">${loc.comfortScore}/100</span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full ${sc.badgeBg} ${sc.badgeText} font-label text-label-sm">
+                    <span class="w-2 h-2 rounded-full ${sc.dot}" aria-hidden="true"></span>
+                    <span>${loc.statusLabel}</span>
+                  </span>
+                  <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">Wi-Fi ${loc.wifiStrength}%</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant block">Seats Free</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums">${loc.availableSeats} / ${loc.totalSeats}</span>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm text-light-on-surface-variant block">Crowd</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums">${loc.crowdDensity}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.directory-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            openLocationPopup(card.getAttribute('data-directory-id'));
+          });
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openLocationPopup(card.getAttribute('data-directory-id'));
+            }
+          });
+        });
+      }
+
+      function updateRecommendation() {
+        const goal = document.getElementById('study-goal-select').value;
+        let ranked = [...LOCATIONS].sort((a, b) => b.comfortScore - a.comfortScore);
+        let reason = 'Highest Smart Comfort Score with quiet reading halls and strong campus Wi-Fi (sample estimate).';
+
+        if (goal === 'wifi') {
+          ranked = [...LOCATIONS].sort((a, b) => b.wifiStrength - a.wifiStrength);
+          reason = `Strongest campus Wi-Fi (${ranked[0].wifiStrength}%) paired with ${ranked[0].availableSeats} free seats (sample estimate).`;
+        } else if (goal === 'seats') {
+          ranked = [...LOCATIONS].filter((l) => l.status !== 'noisy').sort((a, b) => b.availableSeats - a.availableSeats);
+          reason = `Most available quiet seating (${ranked[0].availableSeats} open seats) right now (sample estimate).`;
+        }
+
+        const best = ranked[0];
+        document.getElementById('rec-name').textContent = best.name;
+        document.getElementById('rec-reason').textContent = reason;
+        document.getElementById('rec-score').textContent = best.comfortScore;
+        document.getElementById('rec-seats').textContent = `${best.availableSeats} / ${best.totalSeats}`;
+        document.getElementById('rec-wifi').textContent = `${best.wifiStrength}%`;
+        document.getElementById('rec-crowd').textContent = best.crowdDensity;
+        document.getElementById('rec-inspect-btn').dataset.targetId = best.id;
+        document.getElementById('rec-popup-btn').dataset.targetId = best.id;
+
+        const altList = document.getElementById('rec-alternatives-list');
+        altList.innerHTML = ranked.slice(1, 3).map((alt, idx) => {
+          const sc = statusClasses[alt.status];
+          return `
+            <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div>
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="font-mono text-label-sm text-light-on-surface-variant">#${idx + 2}</span>
+                  <h4 class="font-headline text-title-lg text-light-on-surface">${alt.name}</h4>
+                </div>
+                <p class="font-mono text-label-sm text-light-on-surface-variant tabular-nums mt-gutter-xs">
+                  ${alt.availableSeats} seats free · Wi-Fi ${alt.wifiStrength}% · <span class="${sc.badgeText}">${alt.statusLabel}</span>
+                </p>
+              </div>
+              <button type="button" data-alt-id="${alt.id}" class="alt-inspect-btn shrink-0 px-gutter-sm py-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-primary font-label text-label-sm hover:bg-light-surface-container">
+                Inspect
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        altList.querySelectorAll('.alt-inspect-btn').forEach((btn) => {
+          btn.addEventListener('click', () => openLocationPopup(btn.getAttribute('data-alt-id')));
+        });
+      }
+
+      function selectLocation(id, scrollToMap) {
+        selectedId = id;
+        renderMarkers();
+        renderDetailPanel();
+        renderDirectory();
+        renderFloatingPopup();
+        if (scrollToMap) {
+          switchTab('map');
+        }
+      }
+
+      function openReportModal(prefillId) {
+        if (prefillId) {
+          document.getElementById('report-location-select').value = prefillId;
+        }
+        document.getElementById('noise-report-modal').classList.remove('hidden');
+      }
+
+      function closeReportModal() {
+        document.getElementById('noise-report-modal').classList.add('hidden');
+      }
+
+      function showToast(msg) {
+        const banner = document.getElementById('toast-banner');
+        document.getElementById('toast-message').textContent = msg;
+        banner.classList.remove('hidden');
+        setTimeout(() => {
+          banner.classList.add('hidden');
+        }, 3500);
+      }
+
+      // Event Listeners
+      document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.getAttribute('data-tab-target'));
+        });
+      });
+
+      document.getElementById('campus-search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderMarkers();
+        renderDirectory();
+      });
+
+      document.querySelectorAll('.filter-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeFilter = chip.getAttribute('data-filter');
+          document.querySelectorAll('.filter-chip').forEach((c) => {
+            const active = c.getAttribute('data-filter') === activeFilter;
+            c.classList.toggle('bg-light-primary', active);
+            c.classList.toggle('text-light-on-primary', active);
+            c.classList.toggle('bg-light-surface-container-low', !active);
+            c.classList.toggle('text-light-on-surface', !active);
+            c.classList.toggle('border', !active);
+            c.classList.toggle('border-light-outline-variant', !active);
+          });
+          renderMarkers();
+          renderDirectory();
+        });
+      });
+
+      document.getElementById('study-goal-select').addEventListener('change', updateRecommendation);
+      document.getElementById('rec-inspect-btn').addEventListener('click', (e) => {
+        const id = e.currentTarget.dataset.targetId || 'library';
+        showFloatingPopup = true;
+        selectLocation(id, true);
+      });
+      document.getElementById('rec-popup-btn').addEventListener('click', (e) => {
+        openLocationPopup(e.currentTarget.dataset.targetId || 'library');
+      });
+      document.getElementById('smart-pick-jump-btn').addEventListener('click', () => {
+        switchTab('smart-pick');
+      });
+
+      document.getElementById('open-report-modal-btn').addEventListener('click', () => openReportModal(selectedId));
+      document.getElementById('close-report-modal-btn').addEventListener('click', closeReportModal);
+      document.getElementById('cancel-report-btn').addEventListener('click', closeReportModal);
+
+      document.getElementById('noise-report-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const locId = document.getElementById('report-location-select').value;
+        const area = document.getElementById('report-area-input').value.trim();
+        const loc = LOCATIONS.find((l) => l.id === locId);
+        if (loc) {
+          loc.recentReports += 1;
+        }
+        closeReportModal();
+        document.getElementById('noise-report-form').reset();
+        renderDetailPanel();
+        showToast(`Sample noise report logged for ${loc ? loc.name : 'campus'}${area ? ' (' + area + ')' : ''}.`);
+      });
+
+      document.getElementById('map-zoom-in-btn').addEventListener('click', () => {
+        mapZoom = Math.min(1.5, +(mapZoom + 0.25).toFixed(2));
+        applyMapZoom();
+      });
+      document.getElementById('map-zoom-out-btn').addEventListener('click', () => {
+        mapZoom = Math.max(1, +(mapZoom - 0.25).toFixed(2));
+        applyMapZoom();
+      });
+      document.getElementById('map-reset-btn').addEventListener('click', () => {
+        mapZoom = 1;
+        applyMapZoom();
+        showFloatingPopup = false;
+        renderFloatingPopup();
+      });
+
+      document.getElementById('inline-noise-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const locId = document.getElementById('inline-report-location').value;
+        const area = document.getElementById('inline-report-area').value.trim();
+        const loc = LOCATIONS.find((l) => l.id === locId);
+        if (loc) {
+          loc.recentReports += 1;
+        }
+        e.target.reset();
+        renderDetailPanel();
+        showToast(`Sample noise complaint logged for ${loc ? loc.name : 'campus'}${area ? ' (' + area + ')' : ''}.`);
+      });
+
+      document.getElementById('student-feedback-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const space = document.getElementById('feedback-location').value;
+        const rating = document.getElementById('feedback-rating').value;
+        const comment = document.getElementById('feedback-comment').value.trim();
+        const log = document.getElementById('feedback-log');
+        const entry = document.createElement('div');
+        entry.className = 'rounded-md bg-light-surface-container-low p-gutter-sm text-body-md';
+        entry.innerHTML = `<span class="font-label text-label-sm text-light-primary">${space} · ${rating}</span><p class="font-body text-label-sm text-light-on-surface-variant">${comment}</p>`;
+        log.prepend(entry);
+        e.target.reset();
+        showToast(`Student feedback submitted for ${space}.`);
+      });
+
+      // Initial render
+      updateRecommendation();
+      renderMarkers();
+      renderDetailPanel();
+      renderPredictions();
+      renderDirectory();
+      applyMapZoom();
+      switchTab('map');
+    })();
+  </script>
+
+
+</body></html>

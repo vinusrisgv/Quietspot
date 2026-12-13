@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPRIET Student Login</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e0f2fe, #eef2ff);
+}
+.login-box {
+    max-width: 420px;
+    margin: 60px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.1);
+}
+.login-btn {
+    background: #2563eb;
+    color: white;
+    padding: 12px;
+    width: 100%;
+    border-radius: 8px;
+}
+.login-btn:hover {
+    background: #1d4ed8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h1 class="text-2xl font-bold text-center text-blue-700">
+KPRIET
+</h1>
+
+<h2 class="text-xl font-semibold text-center mt-3">
+Student Login
+</h2>
+
+<p class="text-center text-gray-500 mb-6">
+Day Scholar & Hosteller Portal
+</p>
+
+<label class="block mb-2 font-semibold">Select Student Category</label>
+
+<select id="category" class="w-full border p-3 rounded-lg mb-4">
+    <option value="Day Scholar">Day Scholar</option>
+    <option value="Boys Hostel">Boys Hostel Resident</option>
+    <option value="Girls Hostel">Girls Hostel Resident</option>
+</select>
+
+<label class="block mb-2 font-semibold">Register Number</label>
+
+<input id="register" type="text"
+placeholder="Enter Register Number"
+class="w-full border p-3 rounded-lg mb-4">
+
+<label class="block mb-2 font-semibold">Password</label>
+
+<input id="password" type="password"
+placeholder="Enter Password"
+class="w-full border p-3 rounded-lg mb-5">
+
+<button onclick="login()" class="login-btn font-bold">
+Login
+</button>
+
+<p id="message" class="text-center mt-4 font-semibold"></p>
+
+<p class="text-center text-sm text-gray-500 mt-6">
+Forgot Password? Contact College Administration.
+</p>
+
+</div>
+
+<script>
+function login() {
+    const register = document.getElementById("register").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const category = document.getElementById("category").value;
+    const message = document.getElementById("message");
+
+    if (register === "" || password === "") {
+        message.style.color = "red";
+        message.textContent = "Please enter all details.";
+        return;
+    }
+
+    sessionStorage.setItem("studentRegister", register);
+    sessionStorage.setItem("studentCategory", category);
+
+    window.location.href = "dashboard.html";
+}
+</script>
+
+</script>
+
+</body>
+</html>
